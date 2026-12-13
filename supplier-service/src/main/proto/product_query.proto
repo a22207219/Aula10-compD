@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package cd.product.v1;
+
+option java_multiple_files = true;
+option java_package = "pt.ulusofona.cd.product.v1";
+option java_outer_classname = "ProductQueryProto";
+
+service ProductQueryService {
+    rpc CountProductsBySupplier (CountProductsBySupplierRequest)
+        returns (CountProductsBySupplierResponse);
+}
+
+message CountProductsBySupplierRequest {
+    string supplier_id = 1;
+    bool discontinued = 2;
+}
+
+message CountProductsBySupplierResponse {
+    int64 count = 1;
+}
